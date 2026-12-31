@@ -7,6 +7,8 @@ const stateSchema = new mongoose.Schema({
   lastActionBy: String,
   lastActionByUserId: {type:mongoose.Schema.Types.ObjectId, ref:'User'},
   lastActionAt: Date,
+  lastStartAt: Date,
+  lastStopAt: Date,
   lastSuccessfulOperationId: String,
   lastApiResponse: mongoose.Schema.Types.Mixed
 }, {timestamps:true});

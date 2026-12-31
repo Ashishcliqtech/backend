@@ -18,6 +18,8 @@ export async function overview(req,res,next){
       lastAction:state?.lastAction||null,
       lastActionUsername:state?.lastActionBy||null,
       lastActionTimestamp:state?.lastActionAt||null,
+      lastStartTimestamp:state?.lastStartAt||null,
+      lastStopTimestamp:state?.lastStopAt||null,
       totalStartClicks:startClicks,totalStopClicks:stopClicks,
       totalSuccessfulOperations:successes,totalFailedOperations:failures,
       currentOperation,onlineUsers:global.onlineUsers||[]

@@ -11,7 +11,9 @@ function payload(state){return {
   lastAction:state.lastAction,
   lastActionBy:state.lastActionBy,
   lastActionByUserId:state.lastActionByUserId,
-  lastActionAt:state.lastActionAt
+  lastActionAt:state.lastActionAt,
+  lastStartAt:state.lastStartAt,
+  lastStopAt:state.lastStopAt
 }}
 
 async function getState(){
@@ -65,6 +67,8 @@ export async function executeServerAction(action,user,idempotencyKey) {
   state.lastActionBy=user.username;
   state.lastActionByUserId=user.id;
   state.lastActionAt=new Date();
+  if(action==='START') state.lastStartAt=state.lastActionAt;
+  if(action==='STOP') state.lastStopAt=state.lastActionAt;
   await state.save();
   await ActivityLog.create({userId:user.id,username:user.username,action:`${action}_CLICK`,operationId,result:'REQUESTED'});
   broadcast('server:operation:started',{operationId,action,user:payload(state)});

@@ -14,7 +14,7 @@ export async function status(req,res,next){
       state.currentStatus=state.lastAction==='STOP'?'STOPPED':'RUNNING';
       await state.save();
     }
-    res.json({success:true,currentStatus:state.currentStatus,lastAction:state.lastAction,lastActionBy:state.lastActionBy,lastActionAt:state.lastActionAt,lastSuccessfulOperationId:state.lastSuccessfulOperationId,lastApiResponse:state.lastApiResponse});
+    res.json({success:true,currentStatus:state.currentStatus,lastAction:state.lastAction,lastActionBy:state.lastActionBy,lastActionAt:state.lastActionAt,lastStartAt:state.lastStartAt,lastStopAt:state.lastStopAt,lastSuccessfulOperationId:state.lastSuccessfulOperationId,lastApiResponse:state.lastApiResponse});
   }catch(error){next(error)}
 }
 export async function start(req,res,next){return action(req,res,next,'START')}
